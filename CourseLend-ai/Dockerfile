@@ -4,7 +4,8 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     AI_HOST=0.0.0.0 \
     AI_PORT=8000 \
-    AI_WORK_DIR=/app/data/ai
+    AI_WORK_DIR=/app/data/ai \
+    HF_HOME=/app/data/hf
 
 # 容器内装系统 ffmpeg（含 ffprobe），服务会自动优先使用它
 RUN apt-get update \

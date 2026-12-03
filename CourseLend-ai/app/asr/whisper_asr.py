@@ -123,11 +123,15 @@ def transcribe(
 
     model = _load_model(settings.asr_model, settings.asr_device, settings.asr_compute_type)
 
+    # 基础术语提示 + 调用方补充的上下文（如视频标题），一起做偏置
+    hints = [h.strip() for h in (settings.asr_prompt, prompt) if h and h.strip()]
+    initial_prompt = "\n".join(hints) or None
+
     try:
         segments, info = model.transcribe(
             samples,
             language=language or settings.asr_language,
-            initial_prompt=(prompt or settings.asr_prompt) or None,
+            initial_prompt=initial_prompt,
             vad_filter=settings.asr_vad,
             beam_size=5,
         )

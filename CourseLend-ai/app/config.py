@@ -35,7 +35,10 @@ class Settings:
     asr_compute_type: str = os.getenv("AI_ASR_COMPUTE", "int8")
     asr_language: str = os.getenv("AI_ASR_LANGUAGE", "zh")
     # 术语偏置：显著降低同音字错误（导数 → 岛树）
-    asr_prompt: str = os.getenv("AI_ASR_PROMPT", "")
+    asr_prompt: str = os.getenv(
+        "AI_ASR_PROMPT",
+        "这是一节大学课程，涉及函数、导数、定理、公式、定义、例题、变量、参数、结论。",
+    )
     asr_vad: bool = os.getenv("AI_ASR_VAD", "false").lower() == "true"
     # 置 true 则只用本地缓存权重，不联网检查更新（离线环境推荐）
     asr_offline: bool = os.getenv("AI_ASR_OFFLINE", "false").lower() == "true"

@@ -30,6 +30,9 @@ services:
       AI_WORK_DIR: /app/data/ai
       AI_HOST: 0.0.0.0
       AI_PORT: "8000"
+      # whisper 权重落在这个卷里，重建容器不用重新下载
+      HF_HOME: /app/data/hf
+      AI_ASR_MODEL: ${AI_ASR_MODEL:-small}
     volumes:
       - app-data:/app/data
     ports:
