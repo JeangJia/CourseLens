@@ -162,9 +162,6 @@ function outputsText(outputs: string) {
               {{ detail.task.status }}
             </el-tag>
           </el-descriptions-item>
-          <el-descriptions-item label="费用">
-            {{ (detail.task.costCents / 100).toFixed(2) }} 元
-          </el-descriptions-item>
         </el-descriptions>
 
         <div class="section-title">

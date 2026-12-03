@@ -35,8 +35,6 @@ const statusRows = computed(() => {
     .filter((row) => row.count > 0)
 })
 
-const costText = computed(() => ((stats.value?.totalCostCents ?? 0) / 100).toFixed(2))
-
 const OUTPUT_LABEL: Record<string, string> = { SUMMARY: '总结', CARDS: '重点卡', PPT: 'PPT' }
 
 async function load() {
@@ -198,6 +196,12 @@ function goStudy(videoId: number) {
               <span class="status-key">FFmpeg</span>
               <el-tag size="small" :type="health?.aiFfmpeg ? 'success' : 'warning'">
                 {{ health?.aiFfmpeg ? '可用' : '缺失' }}
+              </el-tag>
+            </div>
+            <div class="status-cell">
+              <span class="status-key">本地转写</span>
+              <el-tag size="small" :type="health?.aiAsr ? 'success' : 'info'">
+                {{ health?.aiAsr ? (health?.aiAsrModel || '可用') : '未就绪' }}
               </el-tag>
             </div>
           </div>

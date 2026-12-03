@@ -160,4 +160,6 @@ export interface HealthInfo {
   database: string
   aiService: string
   aiFfmpeg?: boolean | null
+  aiAsr?: boolean | null
+  aiAsrModel?: string | null
 }

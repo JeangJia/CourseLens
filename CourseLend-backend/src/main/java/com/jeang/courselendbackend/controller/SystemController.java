@@ -57,6 +57,8 @@ public class SystemController {
             Map<String, Object> ai = aiServiceClient.health();
             data.put("aiService", ai != null ? ai.getOrDefault("status", "UP") : "UNKNOWN");
             data.put("aiFfmpeg", ai != null ? ai.get("ffmpeg") : null);
+            data.put("aiAsr", ai != null ? ai.get("asr") : null);
+            data.put("aiAsrModel", ai != null ? ai.get("asrModel") : null);
         } catch (Exception e) {
             data.put("aiService", "DOWN");
         }
