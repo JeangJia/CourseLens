@@ -149,7 +149,7 @@ export interface StatsOverview {
   outputCount: number
   itemCount: number
   knowledgePointCount: number
-  totalCostCents: number
+  llmCalls: number
   recentTasks: Task[]
   recentVideos: Video[]
 }

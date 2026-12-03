@@ -102,9 +102,9 @@ function goStudy(videoId: number) {
         </div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">累计调用成本</div>
-        <div class="kpi-value mono">{{ costText }}<span class="unit">元</span></div>
-        <div class="kpi-sub">预算上限 800 元</div>
+        <div class="kpi-label">模型调用</div>
+        <div class="kpi-value mono">{{ stats?.llmCalls ?? 0 }}<span class="unit">次</span></div>
+        <div class="kpi-sub">全部本地推理，无 API 费用</div>
       </div>
     </div>
 

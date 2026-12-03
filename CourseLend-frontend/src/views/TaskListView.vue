@@ -131,9 +131,6 @@ function outputsText(outputs: string) {
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="费用" width="90">
-          <template #default="{ row }">{{ (row.costCents / 100).toFixed(2) }} 元</template>
-        </el-table-column>
         <el-table-column prop="createdAt" label="创建时间" width="180" />
         <el-table-column label="操作" width="100" fixed="right">
           <template #default="{ row }">
