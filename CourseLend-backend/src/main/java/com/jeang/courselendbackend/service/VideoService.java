@@ -112,6 +112,17 @@ public class VideoService {
     }
 
     /**
+     * 保存术语表（逗号分隔），作为语音识别的偏置词。
+     */
+    public Video updateGlossary(Long id, String glossary) {
+        Video video = getById(id);
+        String trimmed = glossary == null ? null : glossary.trim();
+        video.setGlossary(trimmed == null || trimmed.isEmpty() ? null : trimmed);
+        videoMapper.updateById(video);
+        return videoMapper.selectById(id);
+    }
+
+    /**
      * 链接登记：只记录元信息与授权声明，不解析、不下载视频流。
      */
     @Transactional

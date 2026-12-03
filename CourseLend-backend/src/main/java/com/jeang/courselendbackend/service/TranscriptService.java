@@ -50,6 +50,15 @@ public class TranscriptService {
         return count != null && count > 0;
     }
 
+    /**
+     * 清空逐字稿（改术语表后重新转写时用）。
+     */
+    @Transactional
+    public void clear(Long videoId) {
+        transcriptSentenceMapper.delete(Wrappers.<TranscriptSentence>lambdaQuery()
+                .eq(TranscriptSentence::getVideoId, videoId));
+    }
+
     @Transactional
     public int importSubtitles(Long videoId, MultipartFile file) {
         Video video = videoMapper.selectById(videoId);

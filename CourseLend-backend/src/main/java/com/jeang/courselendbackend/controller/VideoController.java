@@ -3,6 +3,7 @@ package com.jeang.courselendbackend.controller;
 import com.jeang.courselendbackend.common.PageResult;
 import com.jeang.courselendbackend.common.Result;
 import com.jeang.courselendbackend.dto.AuthorizationRequest;
+import com.jeang.courselendbackend.dto.VideoGlossaryRequest;
 import com.jeang.courselendbackend.dto.VideoLinkRequest;
 import com.jeang.courselendbackend.entity.CopyrightRecord;
 import com.jeang.courselendbackend.entity.KnowledgePoint;
@@ -16,6 +17,7 @@ import com.jeang.courselendbackend.service.TranscriptService;
 import com.jeang.courselendbackend.service.VideoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -89,6 +91,22 @@ public class VideoController {
     @GetMapping("/{id}/transcript")
     public Result<List<TranscriptSentence>> transcript(@PathVariable Long id) {
         return Result.ok(transcriptService.list(id));
+    }
+
+    /**
+     * 保存术语表；可选清空逐字稿并重跑任务（用于纠正转写里的同音字）。
+     */
+    @PutMapping("/{id}/glossary")
+    public Result<Video> updateGlossary(@PathVariable Long id,
+                                        @RequestBody VideoGlossaryRequest request) {
+        Video video = videoService.updateGlossary(id, request.getGlossary());
+
+        if (Boolean.TRUE.equals(request.getRetranscribe())
+                && StringUtils.hasText(video.getFilePath())) {
+            transcriptService.clear(id);
+            taskService.requeueLatestForVideo(id, true);
+        }
+        return Result.ok(video);
     }
 
     /**

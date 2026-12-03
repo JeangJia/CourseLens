@@ -161,9 +161,21 @@ public class TaskService {
      * 导入字幕后把该视频最近一个未完成的整单重跑（所有步骤回到 PENDING）。
      */    @Transactional
     public void requeueLatestForVideo(Long videoId) {
+        requeueLatestForVideo(videoId, false);
+    }
+
+    /**
+     * @param includeCompleted 为 true 时连已完成的任务也重置（改术语表后重新生成）
+     */
+    @Transactional
+    public void requeueLatestForVideo(Long videoId, boolean includeCompleted) {
+        List<String> statuses = includeCompleted
+                ? List.of("PARTIAL", "FAILED", "CANCELED", "COMPLETED")
+                : List.of("PARTIAL", "FAILED", "CANCELED");
+
         List<Task> tasks = taskMapper.selectList(Wrappers.<Task>lambdaQuery()
                 .eq(Task::getVideoId, videoId)
-                .in(Task::getStatus, List.of("PARTIAL", "FAILED", "CANCELED"))
+                .in(Task::getStatus, statuses)
                 .orderByDesc(Task::getId)
                 .last("limit 1"));
         if (tasks.isEmpty()) {

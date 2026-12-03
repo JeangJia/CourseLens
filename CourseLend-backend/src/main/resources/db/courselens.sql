@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS video (
     duration_ms INT                   DEFAULT NULL COMMENT '时长(毫秒)',
     format      VARCHAR(32)           DEFAULT NULL COMMENT '容器格式',
     has_audio   TINYINT(1)   NOT NULL DEFAULT 0 COMMENT '是否含音轨',
+    glossary    VARCHAR(500) DEFAULT NULL COMMENT '术语表，逗号分隔，用于 ASR 偏置',
     size_bytes  BIGINT                DEFAULT NULL COMMENT '文件大小',
     status      VARCHAR(16)  NOT NULL DEFAULT 'REGISTERED' COMMENT 'REGISTERED/READY/INVALID',
     created_by  BIGINT       NOT NULL DEFAULT 0 COMMENT '创建人',

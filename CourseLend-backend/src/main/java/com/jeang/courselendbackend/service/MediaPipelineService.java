@@ -17,6 +17,8 @@ import org.springframework.web.client.RestClientException;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 媒体链路：所有与 Python 服务交互的地方都收敛在这里，
@@ -97,15 +99,28 @@ public class MediaPipelineService {
             throw new BizException(ResultCode.VIDEO_INVALID, "该视频没有已抽取的音轨");
         }
 
-        String prompt = StringUtils.hasText(video.getTitle())
-                ? "本视频标题：" + video.getTitle() + "。请准确转写其中的专业术语。"
-                : null;
+        String prompt = buildAsrPrompt(video);
 
         try {
             return aiServiceClient.transcribe(video.getAudioPath(), prompt);
         } catch (RestClientException e) {
             throw new BizException(ResultCode.AI_SERVICE_UNAVAILABLE, brief(e));
         }
+    }
+
+    /**
+     * ASR 提示词：术语表优先级最高，其次是视频标题。
+     * 实测同一段音频，"驻点"在给出术语后能正确识别，否则会变成"柱点"。
+     */
+    private String buildAsrPrompt(Video video) {
+        List<String> parts = new ArrayList<>();
+        if (StringUtils.hasText(video.getGlossary())) {
+            parts.add("本课程的专业术语包括：" + video.getGlossary() + "。请按术语原样转写。");
+        }
+        if (StringUtils.hasText(video.getTitle())) {
+            parts.add("本视频标题：" + video.getTitle() + "。");
+        }
+        return parts.isEmpty() ? null : String.join("\n", parts);
     }
 
     private Path resolveVideoFile(Video video) {

@@ -31,6 +31,9 @@ public class Video {
 
     private Boolean hasAudio;
 
+    /** 术语表，逗号分隔，作为语音识别的偏置词 */
+    private String glossary;
+
     private Long sizeBytes;
 
     /** REGISTERED / READY / INVALID */
