@@ -1,0 +1,5 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+pydantic>=2.9,<3.0
+# 系统未安装 ffmpeg 时的兜底二进制（自带 ffmpeg，不含 ffprobe）
+imageio-ffmpeg>=0.5

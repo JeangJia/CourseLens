@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-01T10:21:10.765340",
+  "cases": [
+    {
+      "id": "calc-derivative",
+      "title": "EVAL-理工-导数与极值",
+      "type": "理工推导",
+      "transcript": "datasets/calc-derivative.srt"
+    },
+    {
+      "id": "linear-algebra",
+      "title": "EVAL-理工-矩阵的秩",
+      "type": "公式密集",
+      "transcript": "datasets/linear-algebra.srt"
+    }
+  ],
+  "rows": [
+    {
+      "taskId": 26,
+      "status": "PARTIAL",
+      "strategy": "rule",
+      "chapters": 1,
+      "summaryPoints": 2,
+      "threeMinute": 5,
+      "cards": 3,
+      "cardTypes": "CARD:2|TERM:1",
+      "evidenceRate": 1.0,
+      "kpCoverage": 1.0,
+      "items": 5,
+      "kps": 3,
+      "wallMillis": 59,
+      "llmCalls": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "strategyUsed": "rule",
+      "case": "calc-derivative",
+      "type": "理工推导"
+    },
+    {
+      "taskId": 27,
+      "status": "PARTIAL",
+      "strategy": "llm",
+      "chapters": 3,
+      "summaryPoints": 6,
+      "threeMinute": 2,
+      "cards": 6,
+      "cardTypes": "CARD:5|ERROR_POINT:1",
+      "evidenceRate": 1.0,
+      "kpCoverage": 0.0,
+      "items": 12,
+      "kps": 3,
+      "wallMillis": 38366,
+      "llmCalls": 2,
+      "tokensIn": 1353,
+      "tokensOut": 523,
+      "strategyUsed": "llm",
+      "case": "calc-derivative",
+      "type": "理工推导"
+    },
+    {
+      "taskId": 28,
+      "status": "PARTIAL",
+      "strategy": "rule",
+      "chapters": 1,
+      "summaryPoints": 2,
+      "threeMinute": 5,
+      "cards": 3,
+      "cardTypes": "CARD:2|TERM:1",
+      "evidenceRate": 1.0,
+      "kpCoverage": 1.0,
+      "items": 5,
+      "kps": 3,
+      "wallMillis": 43,
+      "llmCalls": 0,
+      "tokensIn": 0,
+      "tokensOut": 0,
+      "strategyUsed": "rule",
+      "case": "linear-algebra",
+      "type": "公式密集"
+    },
+    {
+      "taskId": 29,
+      "status": "PARTIAL",
+      "strategy": "llm",
+      "chapters": 3,
+      "summaryPoints": 6,
+      "threeMinute": 2,
+      "cards": 0,
+      "cardTypes": "",
+      "evidenceRate": 1.0,
+      "kpCoverage": 0.0,
+      "items": 6,
+      "kps": 3,
+      "wallMillis": 33389,
+      "llmCalls": 1,
+      "tokensIn": 642,
+      "tokensOut": 351,
+      "strategyUsed": "llm",
+      "case": "linear-algebra",
+      "type": "公式密集"
+    }
+  ]
+}

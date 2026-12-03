@@ -1,0 +1,7 @@
+case,type,strategy,status,strategyUsed,chapters,summaryPoints,threeMinute,cards,cardTypes,evidenceRate,kpCoverage,wallMillis,llmCalls,tokensIn,tokensOut,taskId
+calc-derivative,理工推导,rule,PARTIAL,rule,1,2,5,3,CARD:2|TERM:1,1.0,1.0,58,0,0,0,30
+calc-derivative,理工推导,llm,PARTIAL,llm,1,4,2,6,CARD:3|ERROR_POINT:1|TERM:2,1.0,1.0,28371,2,1326,426,31
+linear-algebra,公式密集,rule,PARTIAL,rule,1,2,5,3,CARD:2|TERM:1,1.0,1.0,38,0,0,0,32
+linear-algebra,公式密集,llm,PARTIAL,llm,1,7,2,0,,1.0,1.0,29617,1,642,400,33
+history-song,文史讲述,rule,PARTIAL,rule,1,2,5,2,CARD:2,1.0,1.0,31,0,0,0,34
+history-song,文史讲述,llm,PARTIAL,llm,1,7,2,6,CARD:6,1.0,1.0,39468,2,1121,594,35

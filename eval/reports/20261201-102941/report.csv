@@ -1,0 +1,11 @@
+case,type,strategy,status,strategyUsed,chapters,summaryPoints,threeMinute,cards,cardTypes,evidenceRate,kpCoverage,wallMillis,llmCalls,tokensIn,tokensOut,taskId
+calc-derivative,理工推导,rule,PARTIAL,rule,1,2,5,3,CARD:2|TERM:1,1.0,1.0,70,0,0,0,46
+calc-derivative,理工推导,llm,PARTIAL,llm,1,6,2,2,CARD:1|TERM:1,1.0,1.0,32259,2,1326,473,47
+linear-algebra,公式密集,rule,PARTIAL,rule,1,2,5,3,CARD:2|TERM:1,1.0,1.0,49,0,0,0,48
+linear-algebra,公式密集,llm,PARTIAL,llm,1,8,2,0,,1.0,1.0,53929,1,642,452,49
+history-song,文史讲述,rule,PARTIAL,rule,1,2,5,2,CARD:2,1.0,1.0,36,0,0,0,50
+history-song,文史讲述,llm,PARTIAL,llm,1,6,2,6,CARD:3|TERM:3,1.0,1.0,53769,2,1121,554,51
+git-branch,软件操作,rule,PARTIAL,rule,1,2,5,3,CARD:2|TERM:1,1.0,1.0,39,0,0,0,52
+git-branch,软件操作,llm,PARTIAL,llm,1,11,2,1,CARD:1,1.0,1.0,62226,2,1190,730,53
+english-tense,外语讲解,rule,PARTIAL,rule,1,2,5,2,CARD:2,1.0,1.0,31,0,0,0,54
+english-tense,外语讲解,llm,PARTIAL,llm,1,10,2,6,CARD:3|ERROR_POINT:1|TERM:2,1.0,1.0,56987,2,1074,675,55

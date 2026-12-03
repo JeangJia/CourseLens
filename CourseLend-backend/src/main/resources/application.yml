@@ -1,0 +1,74 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: CourseLend-backend
+  # 本机口令放在仓库外的 application-local.yml（已加入 .gitignore）
+  config:
+    import: optional:file:./application-local.yml
+  # ============ 数据源（MySQL） ============
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/courselens?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+  # ============ 建表与样例数据（幂等脚本） ============
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/courselens.sql
+      encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 2GB
+      max-request-size: 2GB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# ============ MyBatis-Plus ============
+mybatis-plus:
+  mapper-locations: "classpath*:/mapper/**/*.xml"
+  type-aliases-package: com.jeang.courselendbackend.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      table-underline: true
+
+# ============ 业务配置 ============
+courselens:
+  upload-dir: ${UPLOAD_DIR:./data/uploads}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  auth:
+    # 演示用默认值；上线前用 AUTH_SECRET 环境变量覆盖
+    secret: ${AUTH_SECRET:CourseLens-Demo-Secret-Key-Change-Me-32Bytes}
+    expire-hours: 168
+  ai:
+    # 薄 Python AI 服务
+    base-url: ${AI_BASE_URL:http://127.0.0.1:8000}
+    timeout-ms: 600000
+    work-dir: ${AI_WORK_DIR:./data/ai}
+  llm:
+    # 默认本地 Ollama；换商用 API 只需改 base-url / model / api-key
+    enabled: ${LLM_ENABLED:true}
+    base-url: ${LLM_BASE_URL:http://127.0.0.1:11434/v1}
+    model: ${LLM_MODEL:qwen2.5:7b}
+    api-key: ${LLM_API_KEY:ollama}
+    timeout-ms: 300000
+    temperature: 0.2
+    max-tokens: 900
+    # 长文本分块：低于 single-call-chars 一次送完，超过则按章节分块 + 二次汇总
+    single-call-chars: 2600
+    chunk-chars: 1200
+    max-chunks: 8

@@ -1,0 +1,9 @@
+case,strategy,reviewer,可读性(1-4),命中率(1-4),可核查性(1-4),备注
+calc-derivative,rule,R1,,,,
+calc-derivative,rule,R2,,,,
+calc-derivative,llm,R1,,,,
+calc-derivative,llm,R2,,,,
+linear-algebra,rule,R1,,,,
+linear-algebra,rule,R2,,,,
+linear-algebra,llm,R1,,,,
+linear-algebra,llm,R2,,,,

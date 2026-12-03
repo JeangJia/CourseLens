@@ -1,0 +1,5 @@
+target/
+data/
+application-local.yml
+.git/
+*.log

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "note": "评测集：每条样本 = 一段带时间轴的课程逐字稿。type 对应定义卡里的四类课程。",
+  "cases": [
+    {
+      "id": "calc-derivative",
+      "title": "EVAL-理工-导数与极值",
+      "type": "理工推导",
+      "transcript": "datasets/calc-derivative.srt"
+    },
+    {
+      "id": "linear-algebra",
+      "title": "EVAL-理工-矩阵的秩",
+      "type": "公式密集",
+      "transcript": "datasets/linear-algebra.srt"
+    },
+    {
+      "id": "history-song",
+      "title": "EVAL-文史-宋代城市经济",
+      "type": "文史讲述",
+      "transcript": "datasets/history-song.srt"
+    },
+    {
+      "id": "git-branch",
+      "title": "EVAL-软件-Git 分支管理",
+      "type": "软件操作",
+      "transcript": "datasets/git-branch.srt"
+    },
+    {
+      "id": "english-tense",
+      "title": "EVAL-外语-英语时态",
+      "type": "外语讲解",
+      "transcript": "datasets/english-tense.srt"
+    }
+  ]
+}
