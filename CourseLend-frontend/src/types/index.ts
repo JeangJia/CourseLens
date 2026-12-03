@@ -23,6 +23,7 @@ export interface Video {
   durationMs?: number
   format?: string
   hasAudio: boolean
+  glossary?: string
   sizeBytes?: number
   status: 'REGISTERED' | 'READY' | 'INVALID'
   createdBy: number

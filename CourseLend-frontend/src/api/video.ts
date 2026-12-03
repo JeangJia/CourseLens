@@ -59,6 +59,11 @@ export function listOutputs(videoId: number) {
   return http.get<Output[]>(`/videos/${videoId}/outputs`)
 }
 
+/** 保存术语表；retranscribe=true 时会清空逐字稿并重跑任务 */
+export function updateGlossary(videoId: number, glossary: string, retranscribe: boolean) {
+  return http.put<Video>(`/videos/${videoId}/glossary`, { glossary, retranscribe })
+}
+
 /** 导入字幕（srt / vtt / txt），作为转写不可用时的降级通道 */
 export function uploadTranscript(videoId: number, file: File) {
   const form = new FormData()

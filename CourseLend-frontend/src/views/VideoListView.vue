@@ -2,7 +2,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, type UploadFile } from 'element-plus'
-import { pageVideos, registerLink, uploadVideo, uploadTranscript } from '@/api/video'
+import { pageVideos, registerLink, updateGlossary, uploadVideo, uploadTranscript } from '@/api/video'
 import { createTask } from '@/api/task'
 import type { Video } from '@/types'
 
@@ -177,6 +177,35 @@ async function submitTranscript() {
     importing.value = false
   }
 }
+
+/* ---------- 术语表 ---------- */
+const glossaryVisible = ref(false)
+const glossaryVideo = ref<Video | null>(null)
+const glossaryText = ref('')
+const glossaryRetranscribe = ref(true)
+const savingGlossary = ref(false)
+
+function openGlossary(video: Video) {
+  glossaryVideo.value = video
+  glossaryText.value = video.glossary ?? ''
+  glossaryRetranscribe.value = true
+  glossaryVisible.value = true
+}
+
+async function submitGlossary() {
+  if (!glossaryVideo.value) return
+  savingGlossary.value = true
+  try {
+    await updateGlossary(glossaryVideo.value.id, glossaryText.value, glossaryRetranscribe.value)
+    ElMessage.success(
+      glossaryRetranscribe.value ? '术语已保存，将重新转写并生成' : '术语已保存',
+    )
+    glossaryVisible.value = false
+    load()
+  } finally {
+    savingGlossary.value = false
+  }
+}
 </script>
 
 <template>
@@ -217,10 +246,11 @@ async function submitTranscript() {
           </template>
         </el-table-column>
         <el-table-column prop="createdAt" label="创建时间" width="180" />
-        <el-table-column label="操作" width="240" fixed="right">
+        <el-table-column label="操作" width="290" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" @click="goStudy(row)">学习端</el-button>
             <el-button link type="primary" @click="openTask(row)">生成资料</el-button>
+            <el-button link type="primary" @click="openGlossary(row)">术语</el-button>
             <el-button link type="primary" @click="openTranscript(row)">字幕</el-button>
           </template>
         </el-table-column>
@@ -361,6 +391,33 @@ async function submitTranscript() {
         <el-button type="primary" :loading="importing" @click="submitTranscript">导入</el-button>
       </template>
     </el-dialog>
+
+    <!-- 术语表 -->
+    <el-dialog v-model="glossaryVisible" title="专业术语表" width="540px">
+      <el-alert
+        type="info"
+        :closable="false"
+        show-icon
+        title="术语会作为语音识别的偏置词，显著减少同音字错误（如「驻点」被识别成「柱点」）"
+        class="tip"
+      />
+      <p class="task-video">{{ glossaryVideo?.title }}</p>
+      <el-input
+        v-model="glossaryText"
+        type="textarea"
+        :rows="4"
+        maxlength="500"
+        show-word-limit
+        placeholder="用逗号分隔，例如：导数, 函数, 极值, 驻点, 单调性"
+      />
+      <el-checkbox v-model="glossaryRetranscribe" class="glossary-check">
+        保存后清空逐字稿并重新转写
+      </el-checkbox>
+      <template #footer>
+        <el-button @click="glossaryVisible = false">取消</el-button>
+        <el-button type="primary" :loading="savingGlossary" @click="submitGlossary">保存</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -409,5 +466,9 @@ async function submitTranscript() {
 
 .output-check {
   margin-right: 10px;
+}
+
+.glossary-check {
+  margin-top: 12px;
 }
 </style>
